@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benimle Barışır mısın?</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ffeaf3, #f3eeff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  color: #ff6fa0;
+  text-shadow: 0 3px 10px rgba(255,150,200,0.7);
+  z-index: 3;
+}
+
+.buttons {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 30px;
+  z-index: 3;
+}
+
+.btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.btn-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background-color: #fff;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25), 0 0 25px rgba(255,150,200,0.8);
+  filter: brightness(1.2) contrast(1.15) saturate(1.25);
+  transition: all 0.4s ease;
+}
+
+.btn-img:hover {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 30px rgba(255,150,200,1);
+}
+
+.btn-img.panda { border: 3px solid rgba(255,150,200,0.8); }
+.btn-img.owl   { border: 3px solid rgba(160,130,255,0.8); }
+
+.btn-label {
+  font-size: 1rem;
+  color: #ff6fa0;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.7);
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+#yesBtn { background: linear-gradient(135deg,#ffa3d2,#ff6fa0); box-shadow: 0 0 20px rgba(255,105,180,0.7); }
+#noBtn  { background: linear-gradient(135deg,#a89cff,#8670ff); box-shadow: 0 0 20px rgba(160,130,255,0.6); }
+
+#message {
+  font-size: 1.6rem;
+  margin-top: 30px;
+  color: #ff6fa0;
+  text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+  z-index: 3;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+.emoji {
+  position: absolute;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.85;
+  font-size: 2rem;
+}
+
+.cute-img img {
+  height: auto;
+  width: auto;
+  max-height: 90px;
+  max-width: 90px;
+  border-radius: 20%;
+  animation: floatUp 6s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255,150,200,0.9));
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) scale(1);}
+  100% { transform: translateY(110vh) scale(0.5);}
+}
+</style>
+</head>
+<body>
+  <h1>Benimle Barışır mısın? 💞</h1>
+  <div class="buttons">
+    <div class="btn-wrapper">
+      <img src="https://cdn-icons-png.flaticon.com/512/2994/2994662.png" class="btn-img panda" alt="panda">
+      <button id="yesBtn" onclick="yesClicked()">Evet</button>
+      <div class="btn-label">💖 Bas bana!</div>
+    </div>
+    <div class="btn-wrapper">
+      <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" class="btn-img owl" alt="baykuş">
+      <button id="noBtn" onclick="noClicked()">Hayır</button>
+      <div class="btn-label">😠 Basma bana!</div>
+    </div>
+  </div>
+  <div id="message"></div>
+
+<script>
+let yesSize = 1;
+let noScale = 1;
+let noteIndex = 0;
+
+const cuteNotes = [
+  "🥺 Emin misin?",
+  "😢 Bi’ daha düşün…",
+  "😔 Kalbim kırılır ama…",
+  "💖 Hadi ama, seni çok özledim!",
+  "🤗 Ne olur barışalım...",
+  "💢 Baykuş sinirlendi!",
+  "😠 Cidden mi?!"
+];
+
+function noClicked(){
+  yesSize += 0.2;
+  document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
+
+  noScale -= 0.15;
+  if(noScale <= 0){
+    document.getElementById("noBtn").style.display = "none";
+  } else {
+    document.getElementById("noBtn").style.transform = `scale(${noScale})`;
+  }
+
+  const msg = document.getElementById("message");
+  msg.style.opacity = 0;
+  setTimeout(()=>{
+    msg.innerHTML = cuteNotes[noteIndex % cuteNotes.length];
+    msg.style.opacity = 1;
+    noteIndex++;
+  }, 200);
+
+  const emojis = ["🦉","💢","😠","😤","🦉"];
+  createCuteEmoji(emojis[Math.floor(Math.random()*emojis.length)]);
+  createCuteImage('owl');
+}
+
+function yesClicked(){
+  document.body.innerHTML = `
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+      <h1 style="font-size:2.4rem;color:white;text-shadow:0 3px 10px rgba(255,150,200,0.8);">
+      💖 Evet'e basacağını biliyordum Baykuş 💖<br>Ben de seni özledim! 💖
+      </h1>
+    </div>`;
+  for(let i=0;i<40;i++){
+    createHeartRain();
+    createCuteImage('panda');
+  }
+}
+
+function createCuteEmoji(emoji){
+  const el = document.createElement("div");
+  el.classList.add("emoji");
+  el.textContent = emoji;
+  el.style.left = Math.random()*100 + "vw";
+  el.style.animationDuration = (3 + Math.random()*4) + "s";
+  el.style.fontSize = (1.5 + Math.random()*2.5) + "rem";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+function createCuteImage(type){
+  const img = document.createElement("div");
+  img.classList.add("cute-img");
+  img.style.left = Math.random()*100 + "vw";
+  img.style.top = "100vh";
+  img.style.animationDuration = (3 + Math.random()*4) + "s";
+  const src = type === 'panda'
+    ? 'https://cdn-icons-png.flaticon.com/512/3468/3468377.png'
+    : 'https://cdn-icons-png.flaticon.com/512/2994/2994662.png';
+  img.innerHTML = `<img src="${src}" alt="${type}">`;
+  document.body.appendChild(img);
+  setTimeout(()=>img.remove(),6000);
+}
+
+function createHeartRain(){
+  const heart = document.createElement("div");
+  heart.textContent = "💖";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.top = "-10vh";
+  heart.style.fontSize = (1+Math.random()*2)+"rem";
+  heart.style.animation = "fall 5s linear";
+  heart.style.opacity = 0.8;
+  heart.style.zIndex = 1;
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+</script>
+</body>
+</html>
